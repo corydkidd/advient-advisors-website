@@ -3,7 +3,42 @@
 import { motion } from 'framer-motion';
 import Ticks from './Ticks';
 
-const caseStudies = [
+// Every case is anonymous: no client names, and no revenue, headcount or location
+// details that could identify a client.
+// PEOPLE_SIDE_PLACEHOLDER marks cases where the existing text doesn't support a
+// people-side line yet; it renders visibly so it can be filled in on the preview.
+const PEOPLE_SIDE_PLACEHOLDER = '[Cory: people-side line]';
+
+type CaseStudy = {
+  category: string;
+  company: string;
+  title: string;
+  description: string;
+  leadResult?: string;
+  deliverables: string[];
+  outcome: string;
+  peopleSide: string;
+};
+
+const caseStudies: CaseStudy[] = [
+  {
+    category: 'MARITIME ENTERPRISE AI',
+    company: 'Maritime Shipping Company',
+    title: 'Executive Training & Organization-Wide AI Adoption',
+    description:
+      'A maritime shipping company, with most of its workforce at sea, wanted to stay lean by using AI instead of adding headcount — but no one in leadership had used it.',
+    leadResult: '~165 shore-based staff onboarded at 100% voluntary participation',
+    deliverables: [
+      'Trained the senior leadership team directly',
+      'Ran a workshop to surface high-value use cases',
+      'Deployed an enterprise-grade AI platform for a security-sensitive industry',
+      'Stood up the governance layer and built the adoption engine',
+    ],
+    outcome:
+      'The fixed-fee program converted into an ongoing advisory retainer and a materially expanded mandate the following year.',
+    peopleSide:
+      'Leaders learned the tools first, and the rollout stayed voluntary: everyone who joined chose to.',
+  },
   {
     category: 'PHARMACEUTICAL AI STRATEGY',
     company: 'Mid-Size Pharma — Commercial',
@@ -17,28 +52,9 @@ const caseStudies = [
       'Architected and shipped the top-priority system: a market-optimization and demand-forecasting engine integrating structured and unstructured data',
       'Interactive geographic dashboard and automated alerts — surfacing demand shifts weeks earlier than traditional market signals',
     ],
-    outcome: {
-      label: 'Outcome:',
-      text: 'Assessment converted into a build engagement, then ongoing operational support.',
-    },
-  },
-  {
-    category: 'MARITIME ENTERPRISE AI',
-    company: '~$1.5B Maritime Shipping',
-    title: 'Executive Training & Organization-Wide AI Adoption',
-    description:
-      'A ~$1.5B maritime shipping company (roughly 1,800 employees, most at sea) wanted to stay lean by using AI instead of adding headcount — but no one in leadership had used it.',
-    deliverables: [
-      'Trained the senior leadership team directly',
-      'Ran a workshop to surface high-value use cases',
-      'Deployed an enterprise-grade AI platform for a security-sensitive industry',
-      'Stood up the governance layer and built the adoption engine',
-      '~165 shore-based employees onboarded at 100% voluntary participation',
-    ],
-    outcome: {
-      label: 'Outcome:',
-      text: 'The fixed-fee program converted into an ongoing advisory retainer and a materially expanded mandate the following year.',
-    },
+    outcome:
+      'Assessment converted into a build engagement, then ongoing operational support.',
+    peopleSide: PEOPLE_SIDE_PLACEHOLDER,
   },
   {
     category: 'PHARMA AI GO-TO-MARKET',
@@ -53,38 +69,11 @@ const caseStudies = [
       "Put a shared measurement framework in place tied to the company's own targets",
       'Packaged the work as a 30/60/90-day roadmap the CEO could act on immediately',
     ],
-    outcome: {
-      label: 'Outcome:',
-      text: 'The CEO extended the work into an ongoing monthly advisory engagement.',
-    },
-  },
-  {
-    category: 'HEALTHCARE AI COMMERCIALIZATION',
-    company: 'Founded & Scaled Patient Engagement Platform (2014-2024)',
-    title: 'Catalia Health - AI-Powered Chronic Disease Management',
-    description:
-      'Built hardware/software system (social robots + AI conversation engine) for patient engagement deployed by pharmaceutical leaders.',
-    deliverables: [
-      'Pharma customers: Pfizer, Novartis',
-      '3 US patents in AI conversation systems',
-      'Secured $10M+ in VC/PE funding',
-      'Managed full product lifecycle: R&D → clinical validation → commercial deployment',
-      'Integrated with major pharmacy chains (Walgreens, CVS)',
-    ],
-    demonstrates: {
-      label: 'Demonstrates:',
-      text: '10-year track record commercializing AI in regulated healthcare environments',
-    },
+    outcome: 'The CEO extended the work into an ongoing monthly advisory engagement.',
+    peopleSide:
+      'The capability was already in daily use; the work gave the whole leadership team one plan and one set of measures for taking it further.',
   },
 ];
-
-function deliverablesLabel(deliverables: string[]) {
-  const first = deliverables[0];
-  if (first.includes('Pharma')) return 'Achievements:';
-  if (first.includes('Executive')) return 'Deliverables:';
-  if (first.includes('AI-powered')) return 'Content:';
-  return 'Deliverables:';
-}
 
 export default function CaseStudies() {
   return (
@@ -107,13 +96,14 @@ export default function CaseStudies() {
             Recent Projects
           </h2>
           <p className="font-body text-lg text-cream/80 leading-relaxed">
-            Results-driven AI implementation across regulated industries
+            Client work, shared anonymously. Each case ends with what helped people take
+            up the tools.
           </p>
         </motion.div>
 
         <div>
           {caseStudies.map((study, index) => {
-            const accent = study.outcome ?? study.demonstrates;
+            const isPlaceholder = study.peopleSide === PEOPLE_SIDE_PLACEHOLDER;
             return (
               <motion.article
                 key={study.title}
@@ -139,9 +129,15 @@ export default function CaseStudies() {
                     {study.description}
                   </p>
 
+                  {study.leadResult && (
+                    <p className="font-display text-xl lg:text-2xl text-gold leading-[1.2] max-w-[40ch] mb-6 pl-4 border-l-2 border-gold">
+                      {study.leadResult}
+                    </p>
+                  )}
+
                   <div className="mb-5">
                     <h4 className="font-util text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/50 mb-3">
-                      {deliverablesLabel(study.deliverables)}
+                      Deliverables:
                     </h4>
                     <ul className="space-y-2 max-w-[64ch]">
                       {study.deliverables.map((item, i) => (
@@ -155,11 +151,24 @@ export default function CaseStudies() {
                     </ul>
                   </div>
 
-                  {accent && (
-                    <span className="inline-block font-util text-[13px] font-medium tracking-[0.01em] text-gold before:content-['→_']">
-                      {accent.text}
-                    </span>
-                  )}
+                  <span className="inline-block font-util text-[13px] font-medium tracking-[0.01em] text-gold before:content-['→_']">
+                    {study.outcome}
+                  </span>
+
+                  <div className="mt-5 max-w-[64ch]">
+                    <h4 className="font-util text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/50 mb-1.5">
+                      The people side:
+                    </h4>
+                    <p
+                      className={
+                        isPlaceholder
+                          ? 'inline-block font-util text-[13px] text-gold border border-dashed border-gold/70 px-2 py-1'
+                          : 'font-body italic text-[0.98rem] text-cream/90 leading-relaxed'
+                      }
+                    >
+                      {study.peopleSide}
+                    </p>
+                  </div>
                 </div>
               </motion.article>
             );

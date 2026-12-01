@@ -18,7 +18,7 @@ export default function PrivacyPage() {
             <h1 className="font-heading text-4xl lg:text-5xl font-bold text-cream mb-6">
               Privacy Policy
             </h1>
-            <p className="text-cream/50 mb-12">Last updated: February 2025</p>
+            <p className="text-cream/50 mb-12">Last updated: December 2026</p>
 
             <div className="prose prose-invert max-w-none space-y-8">
               {/* Introduction */}
@@ -100,7 +100,7 @@ export default function PrivacyPage() {
                     <strong>Buttondown:</strong> Email newsletter service for storing subscriber
                     email addresses and sending updates. View their{' '}
                     <a
-                      href="https://buttondown.email/legal/privacy"
+                      href="https://buttondown.com/legal/privacy"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gold hover:underline"

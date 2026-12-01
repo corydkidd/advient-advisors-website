@@ -121,24 +121,24 @@ export async function GET() {
             </div>
           </div>
 
-          {/* Center — dominant tagline (two lines, "advantage" in gold) */}
+          {/* Center — dominant tagline (two lines, "human side of AI" in gold) */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
               fontFamily: 'Gloock',
-              fontSize: 78,
+              fontSize: 68,
               lineHeight: 1.05,
               color: CREAM,
               margin: '30px 0 46px',
               position: 'relative',
             }}
           >
-            <div style={{ display: 'flex' }}>We turn AI ambition</div>
             <div style={{ display: 'flex' }}>
-              <span style={{ color: CREAM }}>into&nbsp;</span>
-              <span style={{ color: GOLD }}>advantage.</span>
+              <span style={{ color: CREAM, marginRight: '0.25em' }}>The</span>
+              <span style={{ color: GOLD }}>human side of AI,</span>
             </div>
+            <div style={{ display: 'flex' }}>from strategy to everyday use</div>
           </div>
 
           {/* Bottom — gold hairline, name, tagline */}
@@ -179,7 +179,7 @@ export async function GET() {
                 display: 'flex',
               }}
             >
-              Enterprise AI — built, not just advised
+              advientadvisors.com
             </div>
           </div>
         </div>

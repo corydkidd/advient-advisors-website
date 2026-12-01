@@ -29,24 +29,29 @@ const instrumentSans = Instrument_Sans({
   display: 'swap',
 });
 
+const SITE_TITLE = 'Advient Advisors: The human side of AI';
+const SITE_DESCRIPTION =
+  'Advient helps leadership teams roll out AI that lasts past the pilot, built on 25 years of research into how people come to trust machines. Deepest in pharma, life sciences and healthcare.';
+const OG_IMAGE_ALT =
+  'Advient Advisors: The human side of AI, from strategy to everyday use. Dr. Cory Kidd, Ph.D.';
+
 export const metadata: Metadata = {
-  title: 'Advient Advisors — Enterprise AI, built not just advised',
-  description:
-    'We turn AI ambition into advantage for pharmaceutical, maritime, and industrial companies — working systems that run, not slideware. MIT PhD with 25+ years building AI.',
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: [
-    'AI consultant',
-    'enterprise AI strategy',
-    'AI implementation',
-    'pharmaceutical AI',
-    'maritime AI',
-    'healthcare technology',
-    'MIT AI expert',
+    'AI adoption',
+    'AI advisory',
+    'AI strategy',
+    'human-AI trust',
+    'pharma AI',
+    'life sciences AI',
+    'healthcare AI',
+    'MIT Media Lab',
   ],
   authors: [{ name: 'Dr. Cory Kidd' }],
   openGraph: {
-    title: 'We turn AI ambition into advantage',
-    description:
-      'AI advisor and operator helping pharma, maritime, and industrial companies turn ambition into working systems that run.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: 'https://www.advientadvisors.com',
     siteName: 'Advient Advisors',
     locale: 'en_US',
@@ -56,19 +61,18 @@ export const metadata: Metadata = {
         url: '/api/og',
         width: 1200,
         height: 630,
-        alt: 'Advient Advisors — We turn AI ambition into advantage. Dr. Cory Kidd, Ph.D.',
+        alt: OG_IMAGE_ALT,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'We turn AI ambition into advantage',
-    description:
-      'Turning AI ambition into advantage — 25+ years building and shipping AI systems for regulated industries.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: '/api/og',
-        alt: 'Advient Advisors — We turn AI ambition into advantage. Dr. Cory Kidd, Ph.D.',
+        alt: OG_IMAGE_ALT,
       },
     ],
   },

@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Ticks from './Ticks';
+import { ASSESSMENT_URL, BOOKING_URL } from '@/lib/links';
 
 export default function FinalCTA() {
   return (
@@ -19,23 +20,31 @@ export default function FinalCTA() {
           </div>
 
           <h2 className="font-display text-4xl lg:text-5xl text-cream leading-[1.08] mb-8 max-w-[18ch] mx-auto">
-            Ready to turn AI ambition into advantage?
+            Ready to bring AI into everyday work?
           </h2>
 
-          <motion.a
-            href="https://calendar.app.google/BrtTXrLKioutTtf77"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center px-9 py-4 bg-gold text-navy-deep font-util font-semibold text-[15px] tracking-[0.01em] rounded-sm transition-all duration-300 hover:bg-gold-soft hover:-translate-y-0.5"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            Schedule a Consultation
-          </motion.a>
+          <div className="flex flex-col sm:flex-row justify-center gap-3.5">
+            <motion.a
+              href={ASSESSMENT_URL}
+              className="inline-flex items-center justify-center px-9 py-4 bg-gold text-navy-deep font-util font-semibold text-[15px] tracking-[0.01em] rounded-sm transition-all duration-300 hover:bg-gold-soft hover:-translate-y-0.5"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              Take the AI Priority Assessment
+            </motion.a>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center px-9 py-4 bg-transparent text-cream font-util font-semibold text-[15px] tracking-[0.01em] border border-white/20 rounded-sm transition-all duration-300 hover:border-cream"
+            >
+              Talk with Cory
+            </a>
+          </div>
 
-          <p className="font-body text-cream/70 mt-6 text-[1.02rem]">
-            Let&apos;s talk about what to build first — your specific challenges and the
-            systems that would move the needle for your organization.
+          <p className="font-body text-cream/70 mt-8 text-[1.02rem]">
+            Start with the assessment to see where AI will help your team most, or book a
+            call to talk it through.
           </p>
 
           <div className="mt-6 space-y-2">

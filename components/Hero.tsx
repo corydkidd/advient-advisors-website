@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Ticks from './Ticks';
+import { ASSESSMENT_URL, BOOKING_URL } from '@/lib/links';
 
 const heroVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -26,13 +27,6 @@ const containerVariants = {
     },
   },
 };
-
-const credentials = [
-  'MIT Media Lab PhD',
-  '25+ Years in AI',
-  'Founder & CEO',
-  '3 AI Companies',
-];
 
 export default function Hero() {
   return (
@@ -58,18 +52,19 @@ export default function Hero() {
             </motion.div>
 
             <motion.h1
-              className="font-display font-normal text-cream mt-7 leading-[1.02] tracking-[-0.005em] text-[clamp(2.7rem,5.4vw,4.55rem)]"
+              className="font-display font-normal text-cream mt-7 leading-[1.04] tracking-[-0.005em] text-[clamp(2.5rem,4.8vw,4.1rem)]"
               variants={heroVariants}
             >
-              We turn AI ambition into <span className="text-gold">advantage.</span>
+              The <span className="text-gold">human side of AI</span>, from strategy to everyday use
             </motion.h1>
 
             <motion.p
-              className="font-body text-cream/80 max-w-[34ch] mt-6 leading-[1.5] text-[clamp(1.05rem,1.5vw,1.24rem)]"
+              className="font-body text-cream/80 max-w-[44ch] mt-6 leading-[1.5] text-[clamp(1.05rem,1.5vw,1.24rem)]"
               variants={heroVariants}
             >
-              For companies that think big and have no patience for slideware. Twenty-five
-              years turning bold ideas into systems that run.
+              Advient helps leadership teams bring AI into everyday work in a way their people
+              embrace, drawing on two decades of research into how people come to trust and
+              rely on machines.
             </motion.p>
 
             <motion.div
@@ -77,36 +72,19 @@ export default function Hero() {
               variants={heroVariants}
             >
               <a
-                href="https://calendar.app.google/BrtTXrLKioutTtf77"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={ASSESSMENT_URL}
                 className="inline-flex items-center justify-center px-7 py-4 bg-gold text-navy-deep font-util font-semibold text-sm tracking-[0.01em] rounded-sm transition-all duration-300 hover:bg-gold-soft hover:-translate-y-0.5"
               >
-                Schedule a Consultation
+                Take the AI Priority Assessment
               </a>
               <a
-                href="#case-studies"
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-7 py-4 bg-transparent text-cream font-util font-semibold text-sm tracking-[0.01em] border border-white/20 rounded-sm transition-all duration-300 hover:border-cream"
               >
-                View Recent Work
+                Talk with Cory
               </a>
-            </motion.div>
-
-            <motion.div
-              className="flex flex-wrap items-center mt-11 font-util text-[12.5px] font-medium uppercase tracking-[0.04em] text-cream-dim/70"
-              variants={heroVariants}
-            >
-              {credentials.map((cred, i) => (
-                <span key={cred} className="flex items-center">
-                  {cred}
-                  {i < credentials.length - 1 && (
-                    <span
-                      className="mx-4 inline-block w-1 h-1 rounded-full bg-gold/90"
-                      aria-hidden="true"
-                    />
-                  )}
-                </span>
-              ))}
             </motion.div>
           </motion.div>
 

@@ -18,13 +18,14 @@ npm start
 
 ## 📋 Features
 
-- **Hero Section** - Full-screen hero with particle background animation and professional headshot
-- **Credentials Bar** - MIT PhD, 25+ years in AI, CEO experience, published researcher
-- **Services Section** - AI Strategy, Proof of Concept, Enterprise Integration
-- **Case Studies** - 4 detailed project case studies showcasing real work
-- **Industry Focus** - Pharmaceutical & Biotech, Maritime & Industrial, Healthcare Technology
-- **Differentiation** - Comparison with traditional consulting approaches
-- **Final CTA** - Call-to-action to schedule consultation
+- **Hero** - "The human side of AI" headline, headshot, assessment + booking CTAs
+- **Adoption line** - One sentence on what changes when people embrace AI
+- **How we work** - Assess, Adopt, Build, Stay with it
+- **Case Studies** - Anonymized client work, maritime first, each with a people-side line
+- **Why Cory** - MIT Media Lab research, Catalia Health, trust research finding
+- **Who we work with** - Leadership teams rolling out AI; deepest in pharma, life sciences and healthcare
+- **Differentiation** - Adoption-focused comparison with traditional consulting
+- **Final CTA** - AI Priority Assessment + Talk with Cory
 - **Footer** - Contact information and social links
 
 ## 🎨 Design System

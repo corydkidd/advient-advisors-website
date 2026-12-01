@@ -4,18 +4,24 @@ import { motion } from 'framer-motion';
 import { X, Check } from 'lucide-react';
 import Ticks from './Ticks';
 
-const traditional = [
-  'Strategy firms hand over a deck and leave',
-  'Junior analysts research best practices',
-  '"Digital transformation" frameworks',
-  'You implement (or it dies)',
-];
-
-const advient = [
-  "I've been a CEO, built products at scale, and understand both the boardroom and the codebase",
-  'Direct engagement with your team - no intermediaries',
-  'Working AI systems, built and measured against your own targets',
-  'Partnership through deployment',
+// Each row pairs the usual approach with Advient's, framed around adoption.
+const rows = [
+  {
+    traditional: 'Measure success at launch',
+    advient: 'Measure whether people still use it in month three',
+  },
+  {
+    traditional: 'Train once and leave',
+    advient: 'Build champions inside your team',
+  },
+  {
+    traditional: 'Treat AI as a technology project',
+    advient: 'Treat it as a change in how people work',
+  },
+  {
+    traditional: 'Advise and hand off',
+    advient: "Build what's needed, alongside your team",
+  },
 ];
 
 export default function Differentiation() {
@@ -40,77 +46,50 @@ export default function Differentiation() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 mb-20">
-          {/* Traditional Column — flat & muted, no gold */}
-          <motion.div
-            className="p-8 border border-navy/10 rounded-sm"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h3 className="font-util text-xs font-semibold uppercase tracking-[0.16em] text-ink/40 mb-6">
+        <motion.div
+          className="max-w-5xl"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          {/* Column headings (desktop) */}
+          <div className="hidden md:grid grid-cols-2 gap-10 pb-4">
+            <h3 className="font-util text-xs font-semibold uppercase tracking-[0.16em] text-ink/40">
               Traditional Consulting
             </h3>
-            <ul className="space-y-4">
-              {traditional.map((item, index) => (
-                <li
-                  key={index}
-                  className="relative pl-7 font-body text-base text-ink/45 leading-relaxed"
-                >
-                  <X className="absolute left-0 top-1 w-4 h-4 text-ink/30" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Advient Column — lit, gold left-border + tick */}
-          <motion.div
-            className="p-8 border-l-2 border-gold bg-cream-dim/40 rounded-sm"
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center gap-3.5 mb-6">
+            <div className="flex items-center gap-3.5">
               <Ticks />
               <h3 className="font-util text-xs font-semibold uppercase tracking-[0.16em] text-navy">
                 Advient Approach
               </h3>
             </div>
-            <ul className="space-y-4">
-              {advient.map((item, index) => (
-                <li
-                  key={index}
-                  className="relative pl-7 font-body text-base text-ink leading-relaxed"
-                >
-                  <Check className="absolute left-0 top-1 w-4 h-4 text-gold" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
+          </div>
 
-        {/* Pull-quote — cream breather */}
-        <motion.figure
-          className="max-w-4xl mx-auto text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <div className="w-12 h-px bg-gold mx-auto mb-8" aria-hidden="true" />
-          <blockquote className="font-body italic text-navy text-2xl lg:text-[2rem] leading-[1.4]">
-            &ldquo;I don&apos;t hand clients a strategy and walk away. I&apos;ve spent 25 years
-            building and shipping AI in the industries where it&apos;s hardest to get right, and
-            I stay in it until the system is running.&rdquo;
-          </blockquote>
-          <figcaption className="font-util text-sm font-medium uppercase tracking-[0.14em] text-[color:var(--gold-hl)] mt-8">
-            — Cory Kidd, Ph.D.
-          </figcaption>
-        </motion.figure>
+          <ul>
+            {rows.map((row) => (
+              <li
+                key={row.advient}
+                className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-10 py-6 border-t border-navy/[0.12] last:border-b"
+              >
+                <p className="relative pl-7 font-body text-base text-ink/45 leading-relaxed">
+                  <X className="absolute left-0 top-1 w-4 h-4 text-ink/30" aria-hidden="true" />
+                  <span className="md:hidden font-util text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/40 block mb-1">
+                    Traditional consulting
+                  </span>
+                  {row.traditional}
+                </p>
+                <p className="relative pl-7 md:pl-8 md:border-l-2 md:border-gold font-body text-lg text-ink leading-relaxed">
+                  <Check className="absolute left-0 md:left-2.5 top-1.5 w-4 h-4 text-gold" aria-hidden="true" />
+                  <span className="md:hidden font-util text-[11px] font-semibold uppercase tracking-[0.14em] text-navy block mb-1">
+                    Advient approach
+                  </span>
+                  {row.advient}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
       </div>
     </section>
   );
