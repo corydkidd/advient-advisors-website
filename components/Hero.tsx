@@ -35,7 +35,7 @@ export default function Hero() {
           </h2>
           <ul className="font-ui text-[15px] leading-snug text-ink">
             <li className="py-3 border-b border-rule-hair">
-              PhD in AI from MIT, computer scientist since Georgia Tech
+              PhD in AI from MIT, computer science degree from Georgia Tech
             </li>
             <li className="py-3 border-b border-rule-hair">
               <span className="figure text-steel">16</span> years as founder and CEO of two AI

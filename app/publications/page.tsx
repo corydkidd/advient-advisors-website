@@ -252,7 +252,7 @@ export default function PublicationPage() {
               </a>
             ) : (
               <span className="text-slate">
-                The full list is on Google Scholar [Cory: Google Scholar profile URL]
+                The full list is on Google Scholar [Cory: Google Scholar profile link]
               </span>
             )}
           </p>
