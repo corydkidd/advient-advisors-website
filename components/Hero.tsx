@@ -1,4 +1,3 @@
-import LedgerTable from './LedgerTable';
 import { BOOKING_URL } from '@/lib/links';
 
 export default function Hero() {
@@ -26,19 +25,24 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Where a photo would go, a ledger of real figures goes instead. */}
+        {/* Three facts as a short ledger */}
         <div className="split-aside lg:pt-3">
-          <LedgerTable
-            head="Background"
-            figureHead="Figure"
-            rows={[
-              { label: 'Years studying how people trust machines', figure: '25' },
-              { label: 'Research citations, approximate', figure: '7,400' },
-              { label: 'US patents in AI conversation systems', figure: '3' },
-              { label: 'Funding raised at Catalia Health', figure: '$10M+' },
-            ]}
-            note="Ph.D., MIT Media Lab, in human-robot interaction."
-          />
+          <h2 className="font-ui text-[15px] font-semibold text-ink py-2.5 border-b-2 border-ink">
+            Track record
+          </h2>
+          <ul className="font-ui text-[15px] leading-snug text-ink">
+            <li className="py-3 border-b border-rule-hair">
+              <span className="figure text-steel">16</span> years as founder and CEO of two AI
+              companies
+            </li>
+            <li className="py-3 border-b border-rule-hair">
+              AI shipped into hospitals, pharmacies and pharma companies, including Pfizer
+            </li>
+            <li className="py-3 border-b border-rule-hair">
+              <span className="figure text-steel">3</span> U.S. patents in AI conversation
+              systems
+            </li>
+          </ul>
         </div>
       </div>
 

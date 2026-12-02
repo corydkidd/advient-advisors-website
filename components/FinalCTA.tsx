@@ -3,12 +3,12 @@ import { BOOKING_URL } from '@/lib/links';
 
 export default function FinalCTA() {
   return (
-    <Section id="talk" title="If you're planning an AI rollout, I'd like to hear about it">
+    <Section id="talk" title="Already using AI? Let's talk about getting more from it.">
       <div className="split">
         <div className="split-main">
           <p className="text-web-body text-slate max-w-[32em]">
-            The first call is 30 minutes and there&apos;s no obligation. Tell me what
-            you&apos;re working on and I&apos;ll tell you whether I can help.
+            Most companies I talk to have the tools in place and uneven use across teams. If
+            that sounds familiar, book a call and we can work out where to go next.
           </p>
           <div className="mt-8">
             <a

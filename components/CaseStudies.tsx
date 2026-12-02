@@ -26,7 +26,7 @@ const caseStudies: CaseStudy[] = [
       'Added a geographic dashboard and automated alerts that surface demand shifts weeks earlier than the usual market signals',
     ],
     outcome:
-      'The assessment led to a build engagement, and then to ongoing operational support.',
+      'The commercial team now sees demand shifts weeks earlier than the usual market signals show them.',
     people:
       'The leadership team ranked the use cases together, and the engine I built was the one at the top of their list.',
   },
@@ -42,7 +42,8 @@ const caseStudies: CaseStudy[] = [
       "Shared measures tied to the company's own targets",
       'A 30/60/90-day roadmap the CEO could start on right away',
     ],
-    outcome: 'The CEO kept me on for monthly advisory work.',
+    outcome:
+      'The leadership team has one plan for scaling adoption, measured against the company\'s own targets.',
     people:
       'Staff were already using the tool every day. My part was getting the whole leadership team working from the same plan.',
   },
@@ -62,7 +63,7 @@ const caseStudies: CaseStudy[] = [
       'Set up governance and the program that drove adoption',
     ],
     outcome:
-      'The fixed-fee program became an advisory retainer, and the scope grew a good deal the following year.',
+      'A leadership team that had never used AI now runs a governed, company-wide platform that staff chose to adopt.',
     people: 'I trained the senior team first, and nobody else was required to take part.',
   },
 ];
