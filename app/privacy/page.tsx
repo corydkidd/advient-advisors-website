@@ -18,17 +18,17 @@ export default function PrivacyPage() {
               {/* Introduction */}
               <section>
                 <p className="text-slate">
-                  Advient Advisors LLC (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is
-                  committed to protecting your privacy. This Privacy Policy explains how we
-                  collect, use, and safeguard your information when you visit our website at
-                  advientadvisors.com.
+                  Advient Advisors LLC is my consulting firm. In this policy, &quot;I,&quot;
+                  &quot;me&quot; and &quot;my&quot; mean Advient Advisors LLC. I&apos;m committed to
+                  protecting your privacy, and this Privacy Policy explains how I collect, use,
+                  and safeguard your information when you visit my website at advientadvisors.com.
                 </p>
               </section>
 
               {/* Data Collection */}
               <section>
                 <h2 className="font-display font-semibold text-[24px] leading-[1.2] text-ink pt-3 mb-4 border-t-2 border-ink">
-                  Information we collect
+                  Information I collect
                 </h2>
                 <div className="space-y-6 text-slate">
                   <div>
@@ -38,10 +38,10 @@ export default function PrivacyPage() {
                     <ul className="list-disc pl-6 space-y-2 text-slate">
                       <li>
                         <strong>Email addresses:</strong> When you sign up to access publications or
-                        subscribe to updates, we collect your email address.
+                        subscribe to updates, I collect your email address.
                       </li>
                       <li>
-                        <strong>Contact information:</strong> When you reach out via email, we
+                        <strong>Contact information:</strong> When you reach out via email, I
                         collect the information you provide in your correspondence.
                       </li>
                     </ul>
@@ -52,8 +52,8 @@ export default function PrivacyPage() {
                     </h3>
                     <ul className="list-disc pl-6 space-y-2 text-slate">
                       <li>
-                        <strong>Analytics data:</strong> We use Google Analytics to collect
-                        information about how visitors use our website, including pages visited,
+                        <strong>Analytics data:</strong> I use Google Analytics to collect
+                        information about how visitors use my website, including pages visited,
                         time spent on site, and referring sources.
                       </li>
                       <li>
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
                         visitors and measure how the site is used.
                       </li>
                       <li>
-                        <strong>IP addresses:</strong> Google Analytics and our hosting provider,
+                        <strong>IP addresses:</strong> Google Analytics and my hosting provider,
                         Vercel, log the IP addresses of visitors as part of providing their
                         services.
                       </li>
@@ -74,10 +74,10 @@ export default function PrivacyPage() {
                 </div>
               </section>
 
-              {/* How We Use Data */}
+              {/* How I use data */}
               <section>
                 <h2 className="font-display font-semibold text-[24px] leading-[1.2] text-ink pt-3 mb-4 border-t-2 border-ink">
-                  How we use your information
+                  How I use your information
                 </h2>
                 <ul className="list-disc pl-6 space-y-2 text-slate">
                   <li>
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
                   </li>
                   <li>To send occasional updates about new AI insights and publications</li>
                   <li>To respond to your inquiries and provide customer support</li>
-                  <li>To improve our website and services based on usage patterns</li>
+                  <li>To improve my website and services based on usage patterns</li>
                   <li>To comply with legal obligations</li>
                 </ul>
               </section>
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
                   Third-party services
                 </h2>
                 <p className="text-slate">
-                  We use the following third-party services to operate our website:
+                  I use the following third-party services to operate my website:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 text-slate">
                   <li>
@@ -150,7 +150,7 @@ export default function PrivacyPage() {
                 </p>
                 <ul className="list-disc pl-6 space-y-2 text-slate">
                   <li>
-                    <strong>Right to access:</strong> Request a copy of the personal data we hold
+                    <strong>Right to access:</strong> Request a copy of the personal data I hold
                     about you.
                   </li>
                   <li>
@@ -162,7 +162,7 @@ export default function PrivacyPage() {
                     (&quot;right to be forgotten&quot;).
                   </li>
                   <li>
-                    <strong>Right to restrict processing:</strong> Request that we limit how we use
+                    <strong>Right to restrict processing:</strong> Request that I limit how I use
                     your data.
                   </li>
                   <li>
@@ -171,11 +171,11 @@ export default function PrivacyPage() {
                   </li>
                   <li>
                     <strong>Right to withdraw consent:</strong> Withdraw your consent at any time
-                    where we rely on consent to process your data.
+                    where I rely on consent to process your data.
                   </li>
                 </ul>
                 <p className="text-slate">
-                  To exercise any of these rights, please contact us at{' '}
+                  To exercise any of these rights, please email me at{' '}
                   <a
                     href="mailto:cory@advientadvisors.com"
                     className="link"
@@ -192,13 +192,13 @@ export default function PrivacyPage() {
                   Email communications (CAN-SPAM compliance)
                 </h2>
                 <p className="text-slate">
-                  We comply with the CAN-SPAM Act. When you subscribe to our email list:
+                  I comply with the CAN-SPAM Act. When you subscribe to my email list:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 text-slate">
                   <li>Every email includes a clear unsubscribe link</li>
                   <li>Unsubscribe requests are honored within 10 business days</li>
-                  <li>We will never sell or rent your email address to third parties</li>
-                  <li>Our emails include our physical mailing address</li>
+                  <li>I will never sell or rent your email address to third parties</li>
+                  <li>My emails include my physical mailing address</li>
                 </ul>
               </section>
 
@@ -208,9 +208,9 @@ export default function PrivacyPage() {
                   Data retention
                 </h2>
                 <p className="text-slate">
-                  We retain your email address for as long as you remain subscribed to our mailing
-                  list. If you unsubscribe, your email will be removed from our active list within
-                  10 business days. Analytics data is retained according to our Google Analytics data
+                  I retain your email address for as long as you remain subscribed to my mailing
+                  list. If you unsubscribe, your email will be removed from my active list within
+                  10 business days. Analytics data is retained according to my Google Analytics data
                   retention settings.
                 </p>
               </section>
@@ -221,7 +221,7 @@ export default function PrivacyPage() {
                   Data security
                 </h2>
                 <p className="text-slate">
-                  We implement appropriate technical and organizational measures to protect your
+                  I implement appropriate technical and organizational measures to protect your
                   personal data against unauthorized access, alteration, disclosure, or destruction.
                   This includes using HTTPS encryption for all data transmission and working only
                   with reputable third-party service providers.
@@ -235,7 +235,7 @@ export default function PrivacyPage() {
                 </h2>
                 <p className="text-slate">
                   If you have any questions about this Privacy Policy or wish to exercise your data
-                  rights, please contact us:
+                  rights, please contact me:
                 </p>
                 <div className="text-slate">
                   <p>
@@ -261,8 +261,8 @@ export default function PrivacyPage() {
                   Changes to this policy
                 </h2>
                 <p className="text-slate">
-                  We may update this Privacy Policy from time to time. Any changes will be posted on
-                  this page with an updated &quot;Last updated&quot; date. We encourage you to
+                  I may update this Privacy Policy from time to time. Any changes will be posted on
+                  this page with an updated &quot;Last updated&quot; date. I encourage you to
                   review this Privacy Policy periodically.
                 </p>
               </section>

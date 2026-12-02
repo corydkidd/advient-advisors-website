@@ -11,11 +11,13 @@ import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 const SITE_TITLE = 'Advient Advisors: The human side of AI';
 const SITE_DESCRIPTION =
-  'Advient helps leadership teams roll out AI that lasts past the pilot, built on 25 years of research into how people come to trust machines. Deepest in pharma, life sciences and healthcare.';
+  'AI strategy, adoption and hands-on builds for leadership teams, from an MIT-trained AI scientist with 25 years building AI systems. Deepest in pharma, life sciences, healthcare and other regulated industries.';
 const OG_IMAGE_ALT =
   'Advient Advisors. The human side of AI, from strategy to everyday use. Cory Kidd, Ph.D., Principal.';
 
 export const metadata: Metadata = {
+  // Absolute base so the share image resolves to the live site for LinkedIn and others
+  metadataBase: new URL('https://www.advientadvisors.com'),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: [
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/api/og',
+        url: '/api/og?v=2026',
         width: 1200,
         height: 630,
         alt: OG_IMAGE_ALT,
@@ -51,7 +53,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: '/api/og',
+        url: '/api/og?v=2026',
         alt: OG_IMAGE_ALT,
       },
     ],
