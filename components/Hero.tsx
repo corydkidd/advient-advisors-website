@@ -11,8 +11,9 @@ export default function Hero() {
             everyday use
           </h1>
           <p className="mt-7 max-w-[34em] text-web-body text-slate">
-            I help leadership teams bring AI into everyday work in a form their people want
-            to use, drawing on 25 years of research into how people come to trust machines.
+            I&apos;m an AI scientist by training, with a PhD from MIT, and I&apos;ve spent 25
+            years building AI systems and getting people to use them. Now I help leadership
+            teams do the same.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <a
@@ -26,13 +27,16 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Portrait, then three facts as a short ledger */}
+        {/* Portrait, then four facts as a short ledger */}
         <div className="split-aside lg:pt-3">
           <Portrait />
           <h2 className="mt-8 font-ui text-[15px] font-semibold text-ink py-2.5 border-b-2 border-ink">
             Track record
           </h2>
           <ul className="font-ui text-[15px] leading-snug text-ink">
+            <li className="py-3 border-b border-rule-hair">
+              PhD in AI from MIT, computer scientist since Georgia Tech
+            </li>
             <li className="py-3 border-b border-rule-hair">
               <span className="figure text-steel">16</span> years as founder and CEO of two AI
               companies

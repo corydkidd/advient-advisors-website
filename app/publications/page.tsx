@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import Footer from '@/components/Footer';
+import { SELECTED_RESEARCH, SCHOLAR_URL } from '@/lib/research';
 
 interface Publication {
   id: string;
@@ -212,6 +213,49 @@ export default function PublicationPage() {
               </p>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Selected research: a ruled list, most cited first */}
+      <section id="research" className="frame mt-20 lg:mt-28">
+        <div className="pt-6 border-t-[3px] border-ink">
+          <h2 className="font-display font-semibold text-ink text-[30px] leading-[1.2] tracking-[-0.015em] md:text-[36px]">
+            Selected research
+          </h2>
+          <ol className="mt-8 border-t-2 border-ink">
+            {SELECTED_RESEARCH.map((paper, i) => (
+              <li
+                key={`${paper.title}-${i}`}
+                className="py-5 border-b border-rule-hair lg:grid lg:grid-cols-[1fr_auto] lg:gap-10"
+              >
+                <div>
+                  <h3 className="text-[20px] leading-[1.35] text-ink">
+                    {paper.url ? (
+                      <a href={paper.url} target="_blank" rel="noopener noreferrer" className="link">
+                        {paper.title}
+                      </a>
+                    ) : (
+                      paper.title
+                    )}
+                  </h3>
+                  <p className="mt-1.5 font-ui text-web-ui text-slate">{paper.authors}</p>
+                  <p className="mt-0.5 font-ui text-web-caption text-mute">{paper.venue}</p>
+                </div>
+                <div className="mt-2 lg:mt-1 figure text-steel text-[15px]">{paper.year}</div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 font-ui text-web-ui">
+            {SCHOLAR_URL ? (
+              <a href={SCHOLAR_URL} target="_blank" rel="noopener noreferrer" className="link">
+                The full list is on Google Scholar
+              </a>
+            ) : (
+              <span className="text-slate">
+                The full list is on Google Scholar [Cory: Google Scholar profile URL]
+              </span>
+            )}
+          </p>
         </div>
       </section>
       <Footer />
