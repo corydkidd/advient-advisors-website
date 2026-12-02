@@ -66,6 +66,15 @@ export default function PrivacyPage() {
                         <strong>Device information:</strong> Browser type, operating system, and
                         device type for optimizing your experience.
                       </li>
+                      <li>
+                        <strong>Cookies:</strong> Google Analytics uses cookies to distinguish
+                        visitors and measure how the site is used.
+                      </li>
+                      <li>
+                        <strong>IP addresses:</strong> Google Analytics and our hosting provider,
+                        Vercel, log the IP addresses of visitors as part of providing their
+                        services.
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -207,8 +216,8 @@ export default function PrivacyPage() {
                 <p className="text-cream/80 leading-relaxed">
                   We retain your email address for as long as you remain subscribed to our mailing
                   list. If you unsubscribe, your email will be removed from our active list within
-                  10 business days. Analytics data is retained according to Google Analytics&apos;
-                  default retention settings (26 months).
+                  10 business days. Analytics data is retained according to our Google Analytics data
+                  retention settings.
                 </p>
               </section>
 

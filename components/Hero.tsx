@@ -63,7 +63,7 @@ export default function Hero() {
               variants={heroVariants}
             >
               Advient helps leadership teams bring AI into everyday work in a way their people
-              embrace, drawing on two decades of research into how people come to trust and
+              embrace, drawing on 25 years of research into how people come to trust and
               rely on machines.
             </motion.p>
 

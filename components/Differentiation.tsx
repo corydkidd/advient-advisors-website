@@ -56,12 +56,12 @@ export default function Differentiation() {
           {/* Column headings (desktop) */}
           <div className="hidden md:grid grid-cols-2 gap-10 pb-4">
             <h3 className="font-util text-xs font-semibold uppercase tracking-[0.16em] text-ink/40">
-              Traditional Consulting
+              Traditional consulting
             </h3>
             <div className="flex items-center gap-3.5">
               <Ticks />
               <h3 className="font-util text-xs font-semibold uppercase tracking-[0.16em] text-navy">
-                Advient Approach
+                Advient approach
               </h3>
             </div>
           </div>

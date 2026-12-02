@@ -22,24 +22,6 @@ type CaseStudy = {
 
 const caseStudies: CaseStudy[] = [
   {
-    category: 'MARITIME ENTERPRISE AI',
-    company: 'Maritime Shipping Company',
-    title: 'Executive Training & Organization-Wide AI Adoption',
-    description:
-      'A maritime shipping company, with most of its workforce at sea, wanted to stay lean by using AI instead of adding headcount — but no one in leadership had used it.',
-    leadResult: '~165 shore-based staff onboarded at 100% voluntary participation',
-    deliverables: [
-      'Trained the senior leadership team directly',
-      'Ran a workshop to surface high-value use cases',
-      'Deployed an enterprise-grade AI platform for a security-sensitive industry',
-      'Stood up the governance layer and built the adoption engine',
-    ],
-    outcome:
-      'The fixed-fee program converted into an ongoing advisory retainer and a materially expanded mandate the following year.',
-    peopleSide:
-      'Leaders learned the tools first, and the rollout stayed voluntary: everyone who joined chose to.',
-  },
-  {
     category: 'PHARMACEUTICAL AI STRATEGY',
     company: 'Mid-Size Pharma — Commercial',
     title: 'From Readiness Assessment to Shipped Forecasting Engine',
@@ -54,7 +36,8 @@ const caseStudies: CaseStudy[] = [
     ],
     outcome:
       'Assessment converted into a build engagement, then ongoing operational support.',
-    peopleSide: PEOPLE_SIDE_PLACEHOLDER,
+    peopleSide:
+      'Leaders set the priorities together, so the first system built was the one they ranked highest.',
   },
   {
     category: 'PHARMA AI GO-TO-MARKET',
@@ -72,6 +55,24 @@ const caseStudies: CaseStudy[] = [
     outcome: 'The CEO extended the work into an ongoing monthly advisory engagement.',
     peopleSide:
       'The capability was already in daily use; the work gave the whole leadership team one plan and one set of measures for taking it further.',
+  },
+  {
+    category: 'MARITIME ENTERPRISE AI',
+    company: 'Maritime Shipping Company',
+    title: 'Executive Training & Organization-Wide AI Adoption',
+    description:
+      'A maritime shipping company, with most of its workforce at sea, wanted to stay lean by using AI instead of adding headcount — but no one in leadership had used it.',
+    leadResult: '~165 shore-based staff onboarded at 100% voluntary participation',
+    deliverables: [
+      'Trained the senior leadership team directly',
+      'Ran a workshop to surface high-value use cases',
+      'Deployed an enterprise-grade AI platform for a security-sensitive industry',
+      'Stood up the governance layer and built the adoption engine',
+    ],
+    outcome:
+      'The fixed-fee program converted into an ongoing advisory retainer and a materially expanded mandate the following year.',
+    peopleSide:
+      'Leaders learned the tools first, and the rollout stayed voluntary: everyone who joined chose to.',
   },
 ];
 

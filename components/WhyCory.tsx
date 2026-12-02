@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 import Ticks from './Ticks';
 
 // Existing Catalia Health material, moved here from the case studies.
-// Customer names removed to keep every client anonymous.
+// Pfizer is named; other customers weren't public and stay unnamed.
 const catalia = [
   'Social robots plus an AI conversation engine for patient engagement (2014–2024)',
-  'Deployed by pharmaceutical leaders and integrated with major pharmacy chains',
+  'Deployed by pharmaceutical leaders, including Pfizer, and integrated with major pharmacy chains',
   '3 US patents in AI conversation systems',
   'Secured $10M+ in VC/PE funding',
   'Full product lifecycle: R&D → clinical validation → commercial deployment',
@@ -40,7 +40,7 @@ export default function WhyCory() {
           >
             Before AI was a boardroom topic, I spent{' '}
             <span className="italic font-medium text-[color:var(--gold-hl)]">
-              two decades studying how people come to trust and rely on machines
+              25 years studying how people come to trust and rely on machines
             </span>
             .
           </motion.p>

@@ -91,7 +91,7 @@ const publications: Publication[] = [
     id: 'agentic-ai-playbook',
     title: 'The Agentic AI Playbook: Building Systems That Survive Production',
     description:
-      'Most agentic AI projects fail not because the technology doesn\'t work, but because the architecture does. This guide covers the patterns, failure modes, and 90-day implementation path that separate the 11% getting real ROI from the 89% that aren\'t.',
+      'The agentic AI projects that deliver are the ones built on the right architecture, not just the right technology. This guide covers the patterns, the pitfalls to plan around, and the 90-day implementation path behind the 11% getting real ROI.',
     filename: 'Agentic-AI-Playbook.pdf',
     pages: 10,
   },
@@ -196,7 +196,7 @@ export default function PublicationPage() {
               Publications & Insights
             </h1>
             <p className="text-lg text-cream/80 leading-relaxed">
-              Access practical guides and frameworks developed from 25+ years of AI implementation
+              Access practical guides and frameworks developed from 25 years of AI implementation
               experience. Download resources to help you navigate your AI journey.
             </p>
           </motion.div>
