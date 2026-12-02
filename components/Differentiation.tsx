@@ -4,20 +4,20 @@ import Section from './Section';
 // individually rather than as matched pairs.
 const rows = [
   {
-    usual: 'Success is judged on launch day.',
-    mine: 'I check whether people are still using it three months later.',
+    usual: 'Adoption is left to sort itself out after go-live.',
+    mine: "I plan for adoption from the start, with the people who'll use it helping shape it.",
   },
   {
-    usual: 'One training session, then the consultants leave.',
-    mine: 'I train a few people on your team to be the champions others go to.',
+    usual: 'A round of training sessions, then the consultants move on.',
+    mine: 'I work hands-on with your teams over months and build internal champions who keep it going.',
   },
   {
     usual: 'AI is run as an IT project.',
-    mine: "I plan the rollout around how people's days will change.",
+    mine: 'I treat it as a change in how the business works, led by the business, with IT as a partner.',
   },
   {
-    usual: 'Advice gets handed off for someone else to build.',
-    mine: 'When something needs building, I build it with your team.',
+    usual: 'Advise, hand over a deck and leave.',
+    mine: "Build what's needed, with or for your team.",
   },
 ];
 

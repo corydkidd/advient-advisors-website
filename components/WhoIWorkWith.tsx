@@ -9,8 +9,8 @@ export default function WhoIWorkWith() {
           and their portfolio companies.
         </p>
         <p className="split-aside text-web-body text-slate">
-          Deepest experience in pharma, life sciences and healthcare, where trust and
-          regulation make adoption hardest.
+          Deepest experience in pharma, life sciences, healthcare and other regulated
+          industries, where trust and regulation make adoption hardest.
         </p>
       </div>
     </Section>

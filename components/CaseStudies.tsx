@@ -71,7 +71,7 @@ const caseStudies: CaseStudy[] = [
 export default function CaseStudies() {
   return (
     <Section id="case-studies" title="Recent work">
-      <p className="-mt-6 mb-10 font-ui text-web-ui text-slate">Clients aren&apos;t named.</p>
+      <p className="-mt-6 mb-10 font-ui text-web-ui text-slate">A few recent engagements, and what changed for each client.</p>
       <div>
         {caseStudies.map((study) => (
           <article key={study.title} className="border-t-2 border-ink pt-6 pb-14">

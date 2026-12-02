@@ -29,7 +29,7 @@ const steps: { title: string; body: React.ReactNode; outcome: string }[] = [
   },
   {
     title: 'Stay with it',
-    body: 'After launch I check in each month and help with whatever is slowing adoption down.',
+    body: 'I stay in the work with your leadership team, bringing you new opportunities as the tools change and helping your people put them to use. The result is AI that keeps paying off long after launch.',
     outcome: 'Results you can still measure a year after launch.',
   },
 ];

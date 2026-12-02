@@ -1,4 +1,5 @@
 import { BOOKING_URL } from '@/lib/links';
+import Portrait from './Portrait';
 
 export default function Hero() {
   return (
@@ -25,9 +26,10 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Three facts as a short ledger */}
+        {/* Portrait, then three facts as a short ledger */}
         <div className="split-aside lg:pt-3">
-          <h2 className="font-ui text-[15px] font-semibold text-ink py-2.5 border-b-2 border-ink">
+          <Portrait />
+          <h2 className="mt-8 font-ui text-[15px] font-semibold text-ink py-2.5 border-b-2 border-ink">
             Track record
           </h2>
           <ul className="font-ui text-[15px] leading-snug text-ink">
