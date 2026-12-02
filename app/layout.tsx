@@ -1,39 +1,19 @@
 import type { Metadata } from 'next';
-import { Gloock, Lora, Instrument_Sans } from 'next/font/google';
+// Self-hosted Advient 2026 faces (no build- or run-time call to Google Fonts)
+import '@fontsource/bitter/400.css';
+import '@fontsource/bitter/500.css';
+import '@fontsource/bitter/600.css';
+import '@fontsource/public-sans/400.css';
+import '@fontsource/public-sans/600.css';
+import '@fontsource/dm-mono/400.css';
 import './globals.css';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
-import MotionProvider from '@/components/MotionProvider';
-
-// Display — Gloock (headlines, hero tagline, stat numerals)
-const gloock = Gloock({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-display',
-  display: 'swap',
-});
-
-// Body — Lora (paragraphs, positioning, quotes)
-const lora = Lora({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-body',
-  display: 'swap',
-});
-
-// Utility — Instrument Sans (eyebrows, labels, nav, buttons, tags)
-const instrumentSans = Instrument_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-util',
-  display: 'swap',
-});
 
 const SITE_TITLE = 'Advient Advisors: The human side of AI';
 const SITE_DESCRIPTION =
   'Advient helps leadership teams roll out AI that lasts past the pilot, built on 25 years of research into how people come to trust machines. Deepest in pharma, life sciences and healthcare.';
 const OG_IMAGE_ALT =
-  'Advient Advisors: The human side of AI, from strategy to everyday use. Dr. Cory Kidd, Ph.D.';
+  'Advient Advisors. The human side of AI, from strategy to everyday use. Cory Kidd, Ph.D., Principal.';
 
 export const metadata: Metadata = {
   title: SITE_TITLE,
@@ -88,21 +68,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${gloock.variable} ${lora.variable} ${instrumentSans.variable}`}
-    >
+    <html lang="en">
       <head>
         <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body className="font-sans antialiased">
+      <body className="font-body">
         <GoogleAnalytics />
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
-        <MotionProvider>
-          <main id="main">{children}</main>
-        </MotionProvider>
+        <main id="main">{children}</main>
       </body>
     </html>
   );

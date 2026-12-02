@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Lagos Talk - November 2025 | Advient Advisors',
+  title: 'Lagos talk, November 2025 · Advient Advisors',
   description: 'Presentation from Lagos, November 2025',
 }
 

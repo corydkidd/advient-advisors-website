@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
 
       console.error('Buttondown API error:', response.status, JSON.stringify(data));
       return NextResponse.json(
-        { error: 'Failed to subscribe. Please try again.' },
+        { error: "Couldn't subscribe. Please try again." },
         { status: response.status }
       );
     }
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Subscribe error:', error);
     return NextResponse.json(
-      { error: 'An unexpected error occurred' },
+      { error: 'Something went wrong. Please try again.' },
       { status: 500 }
     );
   }

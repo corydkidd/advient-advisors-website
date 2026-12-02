@@ -18,14 +18,14 @@ npm start
 
 ## 📋 Features
 
-- **Hero** - "The human side of AI" headline, headshot, assessment + booking CTAs
-- **Adoption line** - One sentence on what changes when people embrace AI
-- **How we work** - Assess, Adopt, Build, Stay with it
-- **Case Studies** - Anonymized client work, maritime first, each with a people-side line
-- **Why Cory** - MIT Media Lab research, Catalia Health, trust research finding
-- **Who we work with** - Leadership teams rolling out AI; deepest in pharma, life sciences and healthcare
-- **Differentiation** - Adoption-focused comparison with traditional consulting
-- **Final CTA** - AI Priority Assessment + Talk with Cory
+- **Header** - Ruled header with the Bitter wordmark and two links
+- **Hero** - "The human side of AI" headline, ledger of figures, Talk with Cory
+- **How I work** - Assess, Adopt, Build, Stay with it
+- **Recent work** - Anonymized client cases, maritime last, figures set as ledger figures
+- **Background** - MIT Media Lab research, Catalia Health, the robot-in-the-room finding
+- **Who I work with** - Leadership teams rolling out AI; deepest in pharma, life sciences and healthcare
+- **Why this works differently** - Ledger table: the usual approach vs. how I do it
+- **Closing** - Talk with Cory
 - **Footer** - Contact information and social links
 
 ## 🎨 Design System

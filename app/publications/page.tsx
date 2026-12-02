@@ -1,97 +1,25 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  FileText,
-  Download,
-  Mail,
-  CheckCircle,
-  AlertCircle,
-  Loader2,
-  // Topic-specific icons
-  Brain,
-  Lightbulb,
-  Target,
-  TrendingUp,
-  Building2,
-  Workflow,
-  Cpu,
-  Users,
-  User,
-  BookOpen,
-  GraduationCap,
-  Pill,
-  Ship,
-  Stethoscope,
-  Shield,
-  Scale,
-  Cog,
-  BarChart3,
-  Rocket,
-  Zap,
-  type LucideIcon,
-} from 'lucide-react';
 import Link from 'next/link';
+import SiteHeader from '@/components/SiteHeader';
 import Footer from '@/components/Footer';
 
-// Icon mapping for auto-detection based on keywords
-const iconKeywords: { keywords: string[]; icon: LucideIcon }[] = [
-  { keywords: ['ai', 'artificial intelligence', 'machine learning', 'ml', 'neural', 'llm'], icon: Brain },
-  { keywords: ['strategy', 'strategic', 'roadmap'], icon: Target },
-  { keywords: ['roi', 'metrics', 'growth', 'revenue', 'profit', 'financial'], icon: TrendingUp },
-  { keywords: ['implementation', 'deploy', 'integration', 'workflow', 'process'], icon: Workflow },
-  { keywords: ['enterprise', 'corporate', 'business', 'organization'], icon: Building2 },
-  { keywords: ['pharma', 'pharmaceutical', 'drug', 'medication', 'pill'], icon: Pill },
-  { keywords: ['health', 'healthcare', 'medical', 'clinical', 'patient'], icon: Stethoscope },
-  { keywords: ['maritime', 'shipping', 'vessel', 'port', 'ocean', 'ship'], icon: Ship },
-  { keywords: ['insight', 'idea', 'innovation', 'creative'], icon: Lightbulb },
-  { keywords: ['tech', 'technical', 'software', 'system', 'architecture'], icon: Cpu },
-  { keywords: ['team', 'people', 'staff', 'workforce', 'employee'], icon: Users },
-  { keywords: ['about', 'bio', 'profile', 'founder', 'author'], icon: User },
-  { keywords: ['guide', 'handbook', 'manual', 'reference'], icon: BookOpen },
-  { keywords: ['learn', 'education', 'training', 'course'], icon: GraduationCap },
-  { keywords: ['security', 'privacy', 'compliance', 'protect'], icon: Shield },
-  { keywords: ['regulation', 'legal', 'policy', 'governance'], icon: Scale },
-  { keywords: ['automation', 'automate', 'efficiency', 'optimize'], icon: Cog },
-  { keywords: ['data', 'analytics', 'dashboard', 'report'], icon: BarChart3 },
-  { keywords: ['launch', 'startup', 'scale', 'accelerate'], icon: Rocket },
-  { keywords: ['quick', 'fast', 'rapid', 'agile'], icon: Zap },
-];
-
-// Get icon based on title and description, or use explicit override
-function getPublicationIcon(pub: Publication): LucideIcon {
-  if (pub.icon) return pub.icon;
-
-  const searchText = `${pub.title} ${pub.description}`.toLowerCase();
-
-  for (const { keywords, icon } of iconKeywords) {
-    if (keywords.some((keyword) => searchText.includes(keyword))) {
-      return icon;
-    }
-  }
-
-  return FileText; // Default fallback
-}
-
-// Publication type definition
 interface Publication {
   id: string;
   title: string;
   description: string;
   filename: string;
   pages?: number;
-  icon?: LucideIcon; // Optional override - auto-detected if not provided
 }
 
-// Publication data - add your PDFs here
-// Icons are auto-detected from title/description keywords, or you can specify one explicitly
+// Publication data: add PDFs here (files live in /public/publications)
 const publications: Publication[] = [
   {
     id: 'agentic-ai-playbook',
-    title: 'The Agentic AI Playbook: Building Systems That Survive Production',
+    title: 'The agentic AI playbook: building systems that survive production',
     description:
-      'The agentic AI projects that deliver are the ones built on the right architecture, not just the right technology. This guide covers the patterns, the pitfalls to plan around, and the 90-day implementation path behind the 11% getting real ROI.',
+      'Whether an agentic AI project reaches production comes down mostly to its architecture. This guide covers the patterns that hold up and the 90-day implementation path used by the 11% of projects seeing real ROI.',
     filename: 'Agentic-AI-Playbook.pdf',
     pages: 10,
   },
@@ -122,7 +50,7 @@ export default function PublicationPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: subscriberEmail, publicationId: pub.id }),
-      }).catch(() => {}); // Silent fail — don't block download
+      }).catch(() => {}); // Tracking is best-effort; never block the download
     }
 
     // Trigger the download
@@ -162,7 +90,7 @@ export default function PublicationPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to subscribe');
+        throw new Error(data.error || "Couldn't subscribe. Please try again.");
       }
 
       // Success - unlock access and store email for download tracking
@@ -170,12 +98,9 @@ export default function PublicationPage() {
       sessionStorage.setItem('publication-email', email);
       setSuccess(true);
 
-      // Brief delay to show success state before revealing publications
-      setTimeout(() => {
-        setIsUnlocked(true);
-      }, 1000);
+      setIsUnlocked(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -183,192 +108,110 @@ export default function PublicationPage() {
 
   return (
     <>
-      <section className="min-h-screen bg-navy-deep py-24">
-        <div className="container">
-          {/* Hero Section */}
-          <motion.div
-            className="text-center max-w-3xl mx-auto mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h1 className="font-heading text-4xl lg:text-5xl font-bold text-cream mb-6">
-              Publications & Insights
+      <SiteHeader />
+      <section className="frame pt-14 lg:pt-20">
+        <div className="split">
+          <div className="split-main">
+            <h1 className="font-display font-semibold text-ink text-[40px] leading-[1.12] tracking-[-0.02em] md:text-[52px]">
+              Publications
             </h1>
-            <p className="text-lg text-cream/80 leading-relaxed">
-              Access practical guides and frameworks developed from 25 years of AI implementation
-              experience. Download resources to help you navigate your AI journey.
+            <p className="mt-6 max-w-[32em] text-web-body text-slate">
+              Practical guides I&apos;ve written from 25 years of building and rolling out AI.
+              They&apos;re free. I ask for an email address first.
             </p>
-          </motion.div>
+          </div>
 
-          {/* Email Gate or Publications Grid */}
-          <AnimatePresence mode="wait">
+          <div className="split-aside">
             {!isUnlocked ? (
-              <motion.div
-                key="email-gate"
-                className="max-w-md mx-auto"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.5 }}
-              >
-                <div className="bg-navy-soft p-8 rounded-sm border border-white/10">
-                  <div className="flex items-center justify-center w-16 h-16 bg-gold bg-opacity-10 rounded-sm mb-6 mx-auto">
-                    <Mail className="w-8 h-8 text-gold" />
-                  </div>
+              <form onSubmit={handleSubmit} noValidate>
+                <h2 className="font-display font-semibold text-[24px] leading-[1.2] text-ink">
+                  Get the guides
+                </h2>
+                <p className="mt-2 font-ui text-web-ui text-slate">
+                  Enter your email and the downloads will appear here. I&apos;ll send an
+                  occasional note when there&apos;s something new.
+                </p>
 
-                  <h2 className="font-heading text-2xl font-semibold text-cream text-center mb-4">
-                    Get Access to Publications
-                  </h2>
-                  <p className="text-cream/80 text-center mb-6">
-                    Enter your email to unlock all publications. We&apos;ll occasionally send
-                    updates on new AI insights.
-                  </p>
+                <label htmlFor="email" className="block mt-6 font-ui text-web-caption font-semibold text-ink">
+                  Email address
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com"
+                  className="field mt-1.5"
+                  disabled={isLoading || success}
+                  autoComplete="email"
+                />
 
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div>
-                      <label htmlFor="email" className="sr-only">
-                        Email address
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="your@email.com"
-                        className="w-full px-4 py-3 bg-navy-deep border border-white/10 rounded-sm text-cream placeholder-cream/40 focus:outline-none focus:border-gold transition-colors duration-300"
-                        disabled={isLoading || success}
-                      />
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <input
-                        type="checkbox"
-                        id="consent"
-                        checked={consent}
-                        onChange={(e) => setConsent(e.target.checked)}
-                        className="mt-1 w-4 h-4 rounded border-white/10 bg-navy-deep text-gold focus:ring-gold focus:ring-offset-0"
-                        disabled={isLoading || success}
-                      />
-                      <label htmlFor="consent" className="text-sm text-cream/80">
-                        I agree to the{' '}
-                        <Link
-                          href="/privacy"
-                          className="text-gold hover:underline"
-                          target="_blank"
-                        >
-                          Privacy Policy
-                        </Link>{' '}
-                        and consent to receive occasional updates.
-                      </label>
-                    </div>
-
-                    {error && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="flex items-center gap-2 text-red-400 text-sm"
-                      >
-                        <AlertCircle className="w-4 h-4" />
-                        {error}
-                      </motion.div>
-                    )}
-
-                    {success && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="flex items-center gap-2 text-green-400 text-sm"
-                      >
-                        <CheckCircle className="w-4 h-4" />
-                        Success! Unlocking publications...
-                      </motion.div>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={isLoading || success}
-                      className="w-full py-3 px-6 bg-gold text-navy-deep font-semibold rounded-sm hover:bg-opacity-90 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                    >
-                      {isLoading ? (
-                        <>
-                          <Loader2 className="w-5 h-5 animate-spin" />
-                          Subscribing...
-                        </>
-                      ) : success ? (
-                        <>
-                          <CheckCircle className="w-5 h-5" />
-                          Subscribed!
-                        </>
-                      ) : (
-                        'Unlock Publications'
-                      )}
-                    </button>
-                  </form>
+                <div className="mt-5 flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="consent"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-1 w-4 h-4 accent-[#24425F]"
+                    disabled={isLoading || success}
+                  />
+                  <label htmlFor="consent" className="font-ui text-web-caption text-slate">
+                    I agree to the{' '}
+                    <Link href="/privacy" className="link" target="_blank">
+                      privacy policy
+                    </Link>{' '}
+                    and to receive occasional updates.
+                  </label>
                 </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="publications-grid"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-              >
-                {publications.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {publications.map((pub, index) => {
-                      const IconComponent = getPublicationIcon(pub);
-                      return (
-                        <motion.div
-                          key={pub.id}
-                          className="bg-navy-soft p-8 rounded-sm border border-white/10 transition-all duration-300 hover:-translate-y-1 hover:border-gold "
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.6, delay: index * 0.1 }}
-                        >
-                          <div className="w-16 h-16 flex items-center justify-center bg-gold bg-opacity-10 rounded-sm mb-6">
-                            <IconComponent className="w-8 h-8 text-gold" />
-                          </div>
 
-                        <h3 className="font-heading text-xl font-semibold text-cream mb-3">
-                          {pub.title}
-                        </h3>
-                        <p className="text-cream/80 text-sm mb-4 leading-relaxed">
-                          {pub.description}
-                        </p>
+                {error && (
+                  <p role="alert" className="mt-4 font-ui text-web-caption font-semibold text-ink">
+                    {error}
+                  </p>
+                )}
 
+                <button
+                  type="submit"
+                  disabled={isLoading || success}
+                  className="btn btn-primary mt-6 w-full"
+                >
+                  {isLoading ? 'Subscribing…' : 'Get the guides'}
+                </button>
+              </form>
+            ) : publications.length > 0 ? (
+              <div>
+                <h2 className="font-display font-semibold text-[24px] leading-[1.2] text-ink pb-3 border-b-2 border-ink">
+                  Guides
+                </h2>
+                <ul>
+                  {publications.map((pub) => (
+                    <li key={pub.id} className="py-5 border-b border-rule-hair">
+                      <h3 className="text-[20px] leading-[1.3] text-ink">{pub.title}</h3>
+                      <p className="mt-2 text-[17px] leading-[1.55] text-slate">
+                        {pub.description}
+                      </p>
+                      <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2 font-ui text-web-caption">
                         {pub.pages && (
-                          <p className="text-cream/50 text-xs mb-6">{pub.pages} pages • PDF</p>
+                          <span className="text-mute">{pub.pages} pages · PDF</span>
                         )}
-
                         <button
+                          type="button"
                           onClick={() => handleDownload(pub)}
-                          className="inline-flex items-center gap-2 text-gold hover:text-cream transition-colors duration-300 font-medium"
+                          className="link font-semibold bg-transparent border-0 p-0 cursor-pointer"
                         >
-                          <Download className="w-4 h-4" />
                           Download PDF
                         </button>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="text-center py-16">
-                    <div className="w-16 h-16 flex items-center justify-center bg-gold bg-opacity-10 rounded-sm mb-6 mx-auto">
-                      <FileText className="w-8 h-8 text-gold" />
-                    </div>
-                    <h3 className="font-heading text-xl font-semibold text-cream mb-3">
-                      Publications Coming Soon
-                    </h3>
-                    <p className="text-cream/80">
-                      We&apos;re preparing new resources. Check back soon or watch your inbox for
-                      updates.
-                    </p>
-                  </div>
-                )}
-              </motion.div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <p className="font-ui text-web-ui text-slate">
+                New guides are on the way. Check back, or watch your inbox.
+              </p>
             )}
-          </AnimatePresence>
+          </div>
         </div>
       </section>
       <Footer />

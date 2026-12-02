@@ -1,181 +1,123 @@
-'use client';
+import Section from './Section';
 
-import { motion } from 'framer-motion';
-import Ticks from './Ticks';
-
-// Every case is anonymous: no client names, and no revenue, headcount or location
-// details that could identify a client.
-// PEOPLE_SIDE_PLACEHOLDER marks cases where the existing text doesn't support a
-// people-side line yet; it renders visibly so it can be filled in on the preview.
-const PEOPLE_SIDE_PLACEHOLDER = '[Cory: people-side line]';
-
+// Every case is anonymous: no client names, and no revenue, headcount or
+// location details that could identify a client.
 type CaseStudy = {
-  category: string;
-  company: string;
+  client: string;
   title: string;
   description: string;
-  leadResult?: string;
-  deliverables: string[];
+  figures?: { figure: string; label: string }[];
+  work: string[];
   outcome: string;
-  peopleSide: string;
+  people: string;
 };
 
 const caseStudies: CaseStudy[] = [
   {
-    category: 'PHARMACEUTICAL AI STRATEGY',
-    company: 'Mid-Size Pharma — Commercial',
-    title: 'From Readiness Assessment to Shipped Forecasting Engine',
+    client: 'Mid-size pharma · commercial team',
+    title: 'From readiness assessment to a working forecasting engine',
     description:
-      'A mid-size pharma commercial team had executive appetite for AI but no path from experimentation to production.',
-    deliverables: [
-      'Benchmarked readiness',
-      'Facilitated a leadership workshop to prioritize use cases',
-      'Delivered a phased roadmap',
-      'Architected and shipped the top-priority system: a market-optimization and demand-forecasting engine integrating structured and unstructured data',
-      'Interactive geographic dashboard and automated alerts — surfacing demand shifts weeks earlier than traditional market signals',
+      "The commercial team's executives wanted AI, but nothing had moved past experiments.",
+    work: [
+      'Benchmarked how ready the team was',
+      'Ran a leadership workshop to rank the use cases',
+      'Wrote a phased roadmap',
+      'Designed and shipped the top-ranked system, a market-optimization and demand-forecasting engine that draws on structured and unstructured data',
+      'Added a geographic dashboard and automated alerts that surface demand shifts weeks earlier than the usual market signals',
     ],
     outcome:
-      'Assessment converted into a build engagement, then ongoing operational support.',
-    peopleSide:
-      'Leaders set the priorities together, so the first system built was the one they ranked highest.',
+      'The assessment led to a build engagement, and then to ongoing operational support.',
+    people:
+      'The leadership team ranked the use cases together, and the engine I built was the one at the top of their list.',
   },
   {
-    category: 'PHARMA AI GO-TO-MARKET',
-    company: 'Pharma Market Research',
-    title: 'Scaling an Early AI Head Start into Commercial Growth',
+    client: 'Pharma market research firm',
+    title: 'Growing a business on an early AI lead',
     description:
-      'A pharma market research firm was an early mover on AI, with a proprietary, differentiated capability in daily use ahead of its peers. The priority was converting that head start into commercial scale.',
-    deliverables: [
-      'Ran a focused six-week assessment across the leadership team',
-      'Delivered a prioritized plan to scale adoption',
-      'Sharpened the go-to-market model for its AI-enabled products',
-      "Put a shared measurement framework in place tied to the company's own targets",
-      'Packaged the work as a 30/60/90-day roadmap the CEO could act on immediately',
+      'This firm moved on AI early and already had its own proprietary capability in daily use. The question was how to grow the business on it.',
+    work: [
+      'A six-week assessment across the leadership team',
+      'A prioritized plan for scaling adoption',
+      'A sharper go-to-market model for its AI-enabled products',
+      "Shared measures tied to the company's own targets",
+      'A 30/60/90-day roadmap the CEO could start on right away',
     ],
-    outcome: 'The CEO extended the work into an ongoing monthly advisory engagement.',
-    peopleSide:
-      'The capability was already in daily use; the work gave the whole leadership team one plan and one set of measures for taking it further.',
+    outcome: 'The CEO kept me on for monthly advisory work.',
+    people:
+      'Staff were already using the tool every day. My part was getting the whole leadership team working from the same plan.',
   },
   {
-    category: 'MARITIME ENTERPRISE AI',
-    company: 'Maritime Shipping Company',
-    title: 'Executive Training & Organization-Wide AI Adoption',
+    client: 'Maritime shipping company',
+    title: 'Executive training and company-wide AI adoption',
     description:
-      'A maritime shipping company, with most of its workforce at sea, wanted to stay lean by using AI instead of adding headcount — but no one in leadership had used it.',
-    leadResult: '~165 shore-based staff onboarded at 100% voluntary participation',
-    deliverables: [
-      'Trained the senior leadership team directly',
-      'Ran a workshop to surface high-value use cases',
-      'Deployed an enterprise-grade AI platform for a security-sensitive industry',
-      'Stood up the governance layer and built the adoption engine',
+      "Most of this company's people work at sea. Leadership wanted to use AI to stay lean rather than add headcount, and none of them had used it yet.",
+    figures: [
+      { figure: '165', label: 'shore-based staff onboarded' },
+      { figure: '100%', label: 'of the 165 took part voluntarily' },
+    ],
+    work: [
+      'Trained the senior leadership team myself',
+      'Ran a workshop to find the high-value use cases',
+      'Deployed an enterprise AI platform suited to a security-sensitive industry',
+      'Set up governance and the program that drove adoption',
     ],
     outcome:
-      'The fixed-fee program converted into an ongoing advisory retainer and a materially expanded mandate the following year.',
-    peopleSide:
-      'Leaders learned the tools first, and the rollout stayed voluntary: everyone who joined chose to.',
+      'The fixed-fee program became an advisory retainer, and the scope grew a good deal the following year.',
+    people: 'I trained the senior team first, and nobody else was required to take part.',
   },
 ];
 
 export default function CaseStudies() {
   return (
-    <section id="case-studies" className="py-20 lg:py-24 bg-navy">
-      <div className="container">
-        <motion.div
-          className="max-w-3xl mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="flex items-center gap-3.5 mb-5">
-            <Ticks />
-            <span className="font-util text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-              Recent work
-            </span>
-          </div>
-          <h2 className="font-display text-4xl lg:text-5xl text-cream leading-[1.08] mb-4">
-            Recent Projects
-          </h2>
-          <p className="font-body text-lg text-cream/80 leading-relaxed">
-            Client work, shared anonymously. Each case ends with what helped people take
-            up the tools.
-          </p>
-        </motion.div>
+    <Section id="case-studies" title="Recent work">
+      <p className="-mt-6 mb-10 font-ui text-web-ui text-slate">Clients aren&apos;t named.</p>
+      <div>
+        {caseStudies.map((study) => (
+          <article key={study.title} className="border-t-2 border-ink pt-6 pb-14">
+            <div className="split">
+              <div className="split-main">
+                <div className="font-ui text-web-caption text-mute">{study.client}</div>
+                <h3 className="mt-2 text-[26px] leading-[1.2] tracking-[-0.015em] text-ink">
+                  {study.title}
+                </h3>
+                <p className="mt-4 text-web-body text-ink">{study.description}</p>
 
-        <div>
-          {caseStudies.map((study, index) => {
-            const isPlaceholder = study.peopleSide === PEOPLE_SIDE_PLACEHOLDER;
-            return (
-              <motion.article
-                key={study.title}
-                className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-4 lg:gap-10 py-8 border-t border-white/[0.14] last:border-b last:border-white/[0.14]"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.08 }}
-              >
-                <div className="font-util text-[11.5px] font-semibold uppercase tracking-[0.14em] text-gold lg:pt-1.5">
-                  {study.category}
-                </div>
-
-                <div>
-                  <h3 className="font-display text-2xl text-cream leading-[1.15] mb-2">
-                    {study.title}
-                  </h3>
-                  <div className="font-util text-[11.5px] font-medium uppercase tracking-[0.1em] text-cream/55 mb-4">
-                    {study.company}
-                  </div>
-
-                  <p className="font-body text-[1.02rem] text-cream/90 leading-relaxed max-w-[64ch] mb-5">
-                    {study.description}
-                  </p>
-
-                  {study.leadResult && (
-                    <p className="font-display text-xl lg:text-2xl text-gold leading-[1.2] max-w-[40ch] mb-6 pl-4 border-l-2 border-gold">
-                      {study.leadResult}
-                    </p>
-                  )}
-
-                  <div className="mb-5">
-                    <h4 className="font-util text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/50 mb-3">
-                      Deliverables:
-                    </h4>
-                    <ul className="space-y-2 max-w-[64ch]">
-                      {study.deliverables.map((item, i) => (
-                        <li
-                          key={i}
-                          className="relative pl-5 font-body text-[0.95rem] text-cream/85 leading-relaxed before:content-['→'] before:absolute before:left-0 before:text-gold"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <span className="inline-block font-util text-[13px] font-medium tracking-[0.01em] text-gold before:content-['→_']">
-                    {study.outcome}
-                  </span>
-
-                  <div className="mt-5 max-w-[64ch]">
-                    <h4 className="font-util text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/50 mb-1.5">
-                      The people side:
-                    </h4>
-                    <p
-                      className={
-                        isPlaceholder
-                          ? 'inline-block font-util text-[13px] text-gold border border-dashed border-gold/70 px-2 py-1'
-                          : 'font-body italic text-[0.98rem] text-cream/90 leading-relaxed'
-                      }
+                <h4 className="mt-7 font-ui text-web-caption font-semibold text-ink pb-2 border-b-2 border-ink">
+                  What I did
+                </h4>
+                <ul>
+                  {study.work.map((item) => (
+                    <li
+                      key={item}
+                      className="py-2.5 border-b border-rule-hair text-[18px] leading-[1.55] text-slate"
                     >
-                      {study.peopleSide}
-                    </p>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="split-aside">
+                {study.figures && (
+                  <div className="mb-8">
+                    {study.figures.map((f) => (
+                      <p key={f.label} className="py-3 border-b border-rule-hair first:pt-0">
+                        <span className="block figure text-steel text-[44px] leading-none">
+                          {f.figure}
+                        </span>
+                        <span className="block mt-2 font-ui text-web-ui text-ink">{f.label}</span>
+                      </p>
+                    ))}
                   </div>
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
+                )}
+                <h4 className="font-ui text-web-caption font-semibold text-ink">Outcome</h4>
+                <p className="mt-1.5 text-[18px] leading-[1.55] text-ink">{study.outcome}</p>
+                <p className="mt-6 text-[18px] leading-[1.55] text-slate">{study.people}</p>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }
