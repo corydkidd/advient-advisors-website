@@ -15,18 +15,10 @@ interface Publication {
 }
 
 // Publication data: add PDFs here (files live in /public/publications)
-const publications: Publication[] = [
-  {
-    id: 'agentic-ai-playbook',
-    title: 'The agentic AI playbook: building systems that survive production',
-    description:
-      'Whether an agentic AI project reaches production comes down mostly to its architecture. This guide covers the patterns that hold up and the 90-day implementation path used by the 11% of projects seeing real ROI.',
-    filename: 'Agentic-AI-Playbook.pdf',
-    pages: 10,
-  },
-];
+const publications: Publication[] = [];
 
 export default function PublicationPage() {
+  const hasGuides = publications.length > 0;
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
   const [isUnlocked, setIsUnlocked] = useState(false);
@@ -117,11 +109,22 @@ export default function PublicationPage() {
               Publications
             </h1>
             <p className="mt-6 max-w-[32em] text-web-body text-slate">
-              Practical guides I&apos;ve written from 25 years of building and rolling out AI.
-              They&apos;re free. I ask for an email address first.
+              {hasGuides ? (
+                <>
+                  Practical guides I&apos;ve written from 25 years of building and rolling out
+                  AI. They&apos;re free. I ask for an email address first.
+                </>
+              ) : (
+                <>
+                  Research papers from my time at MIT and before. Practical guides are on the
+                  way.
+                </>
+              )}
             </p>
           </div>
 
+          {/* The email gate only appears while there are guides to unlock */}
+          {hasGuides && (
           <div className="split-aside">
             {!isUnlocked ? (
               <form onSubmit={handleSubmit} noValidate>
@@ -213,6 +216,7 @@ export default function PublicationPage() {
               </p>
             )}
           </div>
+          )}
         </div>
       </section>
 
