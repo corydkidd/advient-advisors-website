@@ -7,15 +7,26 @@ import Footer from '@/components/Footer';
 import { SELECTED_RESEARCH, SCHOLAR_URL } from '@/lib/research';
 
 interface Publication {
-  id: string;
+  id: string; // also the Buttondown download tag
   title: string;
   description: string;
-  filename: string;
+  href: string; // file lives in /public/guides
   pages?: number;
 }
 
-// Publication data: add PDFs here (files live in /public/publications)
-const publications: Publication[] = [];
+// Guides, in display order. The list is a two-column grid on desktop, so a
+// second guide sits beside the first. Give a revised guide a new filename so
+// no old link or cache serves the earlier version.
+const publications: Publication[] = [
+  {
+    id: 'agentic-ai-guide',
+    title: 'From copilot to colleague: Building agentic AI that survives production',
+    description:
+      'The architecture patterns that get agentic AI from pilot to production, and how to keep people in the loop.',
+    href: '/guides/agentic-ai-guide.pdf',
+    pages: 13,
+  },
+];
 
 export default function PublicationPage() {
   const hasGuides = publications.length > 0;
@@ -48,8 +59,8 @@ export default function PublicationPage() {
 
     // Trigger the download
     const link = document.createElement('a');
-    link.href = `/publications/${pub.filename}`;
-    link.download = pub.filename;
+    link.href = pub.href;
+    link.download = pub.href.split('/').pop() ?? '';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -132,7 +143,7 @@ export default function PublicationPage() {
                   Get the guides
                 </h2>
                 <p className="mt-2 font-ui text-web-ui text-slate">
-                  Enter your email and the downloads will appear here. I&apos;ll send an
+                  Enter your email to unlock the downloads below. I&apos;ll send an
                   occasional note when there&apos;s something new.
                 </p>
 
@@ -182,43 +193,46 @@ export default function PublicationPage() {
                   {isLoading ? 'Subscribing…' : 'Get the guides'}
                 </button>
               </form>
-            ) : publications.length > 0 ? (
-              <div>
-                <h2 className="font-display font-semibold text-[24px] leading-[1.2] text-ink pb-3 border-b-2 border-ink">
-                  Guides
-                </h2>
-                <ul>
-                  {publications.map((pub) => (
-                    <li key={pub.id} className="py-5 border-b border-rule-hair">
-                      <h3 className="text-[20px] leading-[1.3] text-ink">{pub.title}</h3>
-                      <p className="mt-2 text-[17px] leading-[1.55] text-slate">
-                        {pub.description}
-                      </p>
-                      <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2 font-ui text-web-caption">
-                        {pub.pages && (
-                          <span className="text-mute">{pub.pages} pages · PDF</span>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => handleDownload(pub)}
-                          className="link font-semibold bg-transparent border-0 p-0 cursor-pointer"
-                        >
-                          Download PDF
-                        </button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <p className="font-ui text-web-ui text-slate">
-                New guides are on the way. Check back, or watch your inbox.
-              </p>
-            )}
+            ) : null}
           </div>
           )}
         </div>
       </section>
+
+      {/* Guides: a ruled two-column grid on desktop, one column on a phone */}
+      {hasGuides && (
+        <section id="guides" className="frame mt-20 lg:mt-28">
+          <div className="pt-6 border-t-[3px] border-ink">
+            <h2 className="font-display font-semibold text-ink text-[30px] leading-[1.2] tracking-[-0.015em] md:text-[36px]">
+              Guides
+            </h2>
+            <ul className="mt-8 border-t-2 border-ink grid lg:grid-cols-2 lg:gap-x-12">
+              {publications.map((pub) => (
+                <li key={pub.id} className="py-6 border-b border-rule-hair">
+                  <h3 className="text-[22px] leading-[1.3] text-ink">{pub.title}</h3>
+                  <p className="mt-2.5 text-[18px] leading-[1.55] text-slate">{pub.description}</p>
+                  <div className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2 font-ui text-web-caption">
+                    {pub.pages && <span className="text-mute">{pub.pages} pages · PDF</span>}
+                    {isUnlocked ? (
+                      <button
+                        type="button"
+                        onClick={() => handleDownload(pub)}
+                        className="link font-semibold bg-transparent border-0 p-0 cursor-pointer"
+                      >
+                        Download PDF
+                      </button>
+                    ) : (
+                      <a href="#email" className="link font-semibold">
+                        Enter your email to download
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Selected research: a ruled list, most cited first */}
       <section id="research" className="frame mt-20 lg:mt-28">
