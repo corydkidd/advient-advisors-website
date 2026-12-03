@@ -122,8 +122,8 @@ export default function PublicationPage() {
             <p className="mt-6 max-w-[32em] text-web-body text-slate">
               {hasGuides ? (
                 <>
-                  Practical guides I&apos;ve written from 25 years of building and rolling out
-                  AI. They&apos;re free. I ask for an email address first.
+                  Practical guides from 25 years of putting AI to work with people. Leave your
+                  email and I&apos;ll send you the guide, along with new ones as they come out.
                 </>
               ) : (
                 <>
