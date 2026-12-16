@@ -20,7 +20,7 @@ npm start
 
 - **Header** - Ruled header with the Bitter wordmark and two links
 - **Hero** - "The human side of AI" headline, track-record ledger, Talk with Cory
-- **How I work** - Assess, Adopt, Build, Stay with it
+- **How I work** - Six stages: Assess, Establish, Adopt, and Scale (the first engagement), then Measure and Sustain (the monthly advisory retainer)
 - **Recent work** - Anonymized client cases, maritime last, figures set as ledger figures
 - **Background** - 16 years as founder and CEO, Catalia Health, MIT research, portrait
 - **Who I work with** - Leadership teams rolling out AI; deepest in pharma, life sciences and healthcare

@@ -7,7 +7,7 @@ export default function Background() {
         <div className="split-main space-y-6 text-web-body text-ink">
           <p>
             I spent 16 years as founder and CEO of two AI companies, answering to a board and
-            to customers in hospitals, pharmacies and pharma. Getting people to use what my
+            to customers in hospitals, pharmacies, and pharma. Getting people to use what my
             companies built was how the business survived, so that&apos;s where I start with
             every client.
           </p>

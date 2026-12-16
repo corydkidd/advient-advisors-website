@@ -42,7 +42,7 @@ export default function Hero() {
               companies
             </li>
             <li className="py-3 border-b border-rule-hair">
-              AI shipped into hospitals, pharmacies and pharma companies, including Pfizer
+              AI shipped into hospitals, pharmacies, and pharma companies, including Pfizer
             </li>
             <li className="py-3 border-b border-rule-hair">
               <span className="figure text-steel">3</span> U.S. patents in AI conversation

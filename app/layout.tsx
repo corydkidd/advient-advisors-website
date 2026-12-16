@@ -11,7 +11,7 @@ import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 const SITE_TITLE = 'Advient Advisors: The human side of AI';
 const SITE_DESCRIPTION =
-  'AI strategy, adoption and hands-on builds for leadership teams, from an MIT-trained AI scientist with 25 years building AI systems. Deepest in pharma, life sciences, healthcare and other regulated industries.';
+  'AI strategy, adoption, and hands-on builds for leadership teams, from an MIT-trained AI scientist with 25 years building AI systems. Deepest in pharma, life sciences, healthcare and other regulated industries.';
 const OG_IMAGE_ALT =
   'Advient Advisors. The human side of AI, from strategy to everyday use. Cory Kidd, Ph.D., Principal.';
 
