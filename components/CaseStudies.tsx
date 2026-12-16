@@ -48,7 +48,7 @@ const caseStudies: CaseStudy[] = [
       'Staff were already using the tool every day. My part was getting the whole leadership team working from the same plan.',
   },
   {
-    client: 'Maritime shipping company',
+    client: 'Large maritime logistics company',
     title: 'Executive training and company-wide AI adoption',
     description:
       "Most of this company's people work at sea. Leadership wanted to use AI to stay lean rather than add headcount, and none of them had used it yet.",

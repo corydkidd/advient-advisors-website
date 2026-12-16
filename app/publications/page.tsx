@@ -19,6 +19,14 @@ interface Publication {
 // no old link or cache serves the earlier version.
 const publications: Publication[] = [
   {
+    id: 'week-six-guide',
+    title: 'Week six: what keeps AI in use after launch',
+    description:
+      'Most AI rollouts have a good launch day and then fade. This guide explains why, drawing on long-term research into how people stay engaged with AI systems, and lays out a six-stage method for carrying adoption past the point where most programs stall.',
+    href: '/guides/week-six-field-guide.pdf',
+    pages: 10,
+  },
+  {
     id: 'agentic-ai-guide',
     title: 'From copilot to colleague: Building agentic AI that survives production',
     description:
