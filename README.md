@@ -141,3 +141,28 @@ Berkeley, CA
 ## 📄 License
 
 © 2025 Advient Advisors LLC. All rights reserved.
+
+## Announcing a new publication
+
+Announcements go to Buttondown subscribers as a draft email. The script never sends or schedules anything; you review and send each one from Buttondown yourself.
+
+1. **Write the announcement.** Add a Markdown file to `announcements/`, named by date and slug, such as `announcements/2026-12-16-week-six.md`. The first line is the subject, then a blank line, then the body in Markdown:
+
+   ```
+   Subject: Week six: what keeps AI in use after launch
+
+   Hi,
+
+   ...
+   ```
+
+2. **Make the Buttondown API key available locally.** The script reads `BUTTONDOWN_API_KEY` from `.env.local` (which git ignores). Run `vercel env pull .env.local` to pull it from Vercel, or add the line `BUTTONDOWN_API_KEY=...` yourself.
+
+3. **Check it, then create the draft.**
+
+   ```bash
+   npm run announce -- announcements/2026-12-16-week-six.md --dry-run   # prints it, sends nothing to Buttondown
+   npm run announce -- announcements/2026-12-16-week-six.md             # saves a draft and prints its link
+   ```
+
+4. **Review and send from Buttondown.** Open the printed link (or Emails, then Drafts), check the audience, preview, and send it yourself.

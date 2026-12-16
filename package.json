@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "announce": "node --env-file-if-exists=.env.local scripts/announce.mts"
   },
   "dependencies": {
     "@fontsource/bitter": "^5.3.0",
