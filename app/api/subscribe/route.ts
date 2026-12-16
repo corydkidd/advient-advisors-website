@@ -4,7 +4,7 @@ export async function POST(request: NextRequest) {
   try {
     const { email } = await request.json();
 
-    if (!email || !email.includes('@')) {
+    if (typeof email !== 'string' || !email.includes('@')) {
       return NextResponse.json(
         { error: 'Please provide a valid email address' },
         { status: 400 }
@@ -26,19 +26,31 @@ export async function POST(request: NextRequest) {
       headers: {
         Authorization: `Token ${apiKey}`,
         'Content-Type': 'application/json',
+        // A returning subscriber is merged into their existing record (tags are
+        // combined) instead of failing, so nobody is blocked from a second guide.
+        'X-Buttondown-Collision-Behavior': 'add',
       },
       body: JSON.stringify({
-        email_address: email,
+        email_address: email.trim(),
         tags: ['publication-download'],
       }),
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      // Handle already subscribed case gracefully
-      if (response.status === 400 && (data.email_address || data.email)) {
-        // Email already exists - this is fine, treat as success
+      // Fallback if Buttondown still reports a duplicate: an existing
+      // subscriber is a success. Covers both the current error shape
+      // ({ code, detail }) and the older field-keyed shape.
+      const code = String(data.code ?? '');
+      const detail = JSON.stringify(data).toLowerCase();
+      const isDuplicate =
+        response.status === 400 &&
+        (code.includes('already') ||
+          code.includes('exists') ||
+          Boolean(data.email_address || data.email) ||
+          detail.includes('already'));
+      if (isDuplicate) {
         return NextResponse.json({ success: true, alreadySubscribed: true });
       }
 

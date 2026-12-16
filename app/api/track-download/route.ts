@@ -21,9 +21,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Get the subscriber's current data
+    // Look up this subscriber directly by email (Buttondown accepts an ID or an
+    // email address in the path). Checking the returned address guards against
+    // ever tagging someone else's record.
     const getResponse = await fetch(
-      `https://api.buttondown.email/v1/subscribers?email=${encodeURIComponent(email)}`,
+      `https://api.buttondown.email/v1/subscribers/${encodeURIComponent(email)}`,
       {
         headers: {
           Authorization: `Token ${apiKey}`,
@@ -31,14 +33,14 @@ export async function POST(request: NextRequest) {
       }
     );
 
-    const getData = await getResponse.json();
+    const subscriber = await getResponse.json().catch(() => null);
+    const foundEmail = String(subscriber?.email_address ?? subscriber?.email ?? '');
 
-    if (!getResponse.ok || !getData.results?.length) {
-      console.error('Subscriber not found:', email);
+    if (!getResponse.ok || foundEmail.toLowerCase() !== String(email).trim().toLowerCase()) {
+      console.error('Subscriber not found for download tracking');
       return NextResponse.json({ success: false }, { status: 404 });
     }
 
-    const subscriber = getData.results[0];
     const existingTags: string[] = subscriber.tags || [];
     const downloadTag = `downloaded:${publicationId}`;
 
